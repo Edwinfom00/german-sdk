@@ -1,0 +1,368 @@
+/**
+ * German SDK — Design Tokens
+ *
+ * CSS Custom Properties that power the entire design system.
+ * Users can override these to customize the look and feel.
+ * All properties are prefixed with --gdk- to avoid conflicts.
+ *
+ * Usage:
+ *   import '@edwinfom/german-ui/styles.css';
+ *   // Then optionally override variables in your own CSS
+ */
+
+/* ================================================================== */
+/*  ROOT TOKENS                                                       */
+/* ================================================================== */
+[data-gdk-theme="dark"],
+.gdk-root {
+  /* --- Backgrounds --- */
+  --gdk-bg-primary: #07070d;
+  --gdk-bg-secondary: #0d0d15;
+  --gdk-bg-card: rgba(255, 255, 255, 0.03);
+  --gdk-bg-card-hover: rgba(255, 255, 255, 0.06);
+  --gdk-bg-elevated: rgba(255, 255, 255, 0.08);
+  --gdk-bg-overlay: rgba(0, 0, 0, 0.6);
+
+  /* --- Glass Effect --- */
+  --gdk-glass-bg: rgba(255, 255, 255, 0.04);
+  --gdk-glass-border: rgba(255, 255, 255, 0.08);
+  --gdk-glass-blur: 24px;
+  --gdk-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  /* --- Borders --- */
+  --gdk-border-primary: rgba(255, 255, 255, 0.08);
+  --gdk-border-secondary: rgba(255, 255, 255, 0.12);
+  --gdk-border-accent: rgba(255, 255, 255, 0.16);
+  --gdk-border-radius-sm: 8px;
+  --gdk-border-radius-md: 12px;
+  --gdk-border-radius-lg: 16px;
+  --gdk-border-radius-xl: 20px;
+
+  /* --- Text --- */
+  --gdk-text-primary: #f0f0f5;
+  --gdk-text-secondary: rgba(240, 240, 245, 0.65);
+  --gdk-text-muted: rgba(240, 240, 245, 0.4);
+  --gdk-text-inverse: #07070d;
+
+  /* --- CECRL Level Colors --- */
+  --gdk-level-a1: #22c55e;
+  --gdk-level-a2: #3b82f6;
+  --gdk-level-b1: #eab308;
+  --gdk-level-b2: #f97316;
+  --gdk-level-c1: #ef4444;
+  --gdk-level-c2: #a855f7;
+
+  /* --- Accent Colors --- */
+  --gdk-accent-primary: #6366f1;
+  --gdk-accent-secondary: #8b5cf6;
+  --gdk-accent-success: #22c55e;
+  --gdk-accent-warning: #eab308;
+  --gdk-accent-error: #ef4444;
+
+  /* --- Pronunciation Score Colors --- */
+  --gdk-score-excellent: #22c55e;
+  --gdk-score-good: #84cc16;
+  --gdk-score-fair: #eab308;
+  --gdk-score-poor: #ef4444;
+
+  /* --- German Grammar Colors (Der/Die/Das) --- */
+  --gdk-gender-der: #3b82f6;
+  --gdk-gender-die: #ec4899;
+  --gdk-gender-das: #22c55e;
+
+  /* --- German Case Colors --- */
+  --gdk-case-nominativ: #6366f1;
+  --gdk-case-akkusativ: #f59e0b;
+  --gdk-case-dativ: #10b981;
+  --gdk-case-genitiv: #8b5cf6;
+
+  /* --- Waveform --- */
+  --gdk-wave-active: #6366f1;
+  --gdk-wave-inactive: rgba(255, 255, 255, 0.15);
+  --gdk-wave-progress: #818cf8;
+
+  /* --- Typography --- */
+  --gdk-font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --gdk-font-mono: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  --gdk-font-size-xs: 0.6875rem;
+  --gdk-font-size-sm: 0.8125rem;
+  --gdk-font-size-base: 0.9375rem;
+  --gdk-font-size-lg: 1.125rem;
+  --gdk-font-size-xl: 1.375rem;
+  --gdk-font-size-2xl: 1.75rem;
+  --gdk-font-weight-normal: 400;
+  --gdk-font-weight-medium: 500;
+  --gdk-font-weight-semibold: 600;
+  --gdk-font-weight-bold: 700;
+
+  /* --- Spacing --- */
+  --gdk-space-1: 4px;
+  --gdk-space-2: 8px;
+  --gdk-space-3: 12px;
+  --gdk-space-4: 16px;
+  --gdk-space-5: 20px;
+  --gdk-space-6: 24px;
+  --gdk-space-8: 32px;
+  --gdk-space-10: 40px;
+  --gdk-space-12: 48px;
+
+  /* --- Transitions --- */
+  --gdk-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --gdk-transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --gdk-transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* --- Shadows --- */
+  --gdk-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --gdk-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --gdk-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+  --gdk-shadow-glow: 0 0 24px rgba(99, 102, 241, 0.15);
+}
+
+/* ================================================================== */
+/*  LIGHT THEME OVERRIDE                                              */
+/* ================================================================== */
+[data-gdk-theme="light"] {
+  --gdk-bg-primary: #fafafa;
+  --gdk-bg-secondary: #f5f5f5;
+  --gdk-bg-card: rgba(0, 0, 0, 0.02);
+  --gdk-bg-card-hover: rgba(0, 0, 0, 0.04);
+  --gdk-bg-elevated: rgba(0, 0, 0, 0.06);
+  --gdk-bg-overlay: rgba(255, 255, 255, 0.8);
+
+  --gdk-glass-bg: rgba(255, 255, 255, 0.7);
+  --gdk-glass-border: rgba(0, 0, 0, 0.08);
+  --gdk-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+
+  --gdk-border-primary: rgba(0, 0, 0, 0.08);
+  --gdk-border-secondary: rgba(0, 0, 0, 0.12);
+  --gdk-border-accent: rgba(0, 0, 0, 0.16);
+
+  --gdk-text-primary: #0a0a0f;
+  --gdk-text-secondary: rgba(10, 10, 15, 0.65);
+  --gdk-text-muted: rgba(10, 10, 15, 0.4);
+  --gdk-text-inverse: #f0f0f5;
+
+  --gdk-wave-active: #4f46e5;
+  --gdk-wave-inactive: rgba(0, 0, 0, 0.1);
+  --gdk-wave-progress: #6366f1;
+
+  --gdk-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --gdk-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --gdk-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+  --gdk-shadow-glow: 0 0 24px rgba(99, 102, 241, 0.1);
+}
+
+/* ================================================================== */
+/*  BASE RESET & TYPOGRAPHY                                           */
+/* ================================================================== */
+.gdk-root,
+.gdk-root *,
+.gdk-root *::before,
+.gdk-root *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.gdk-root {
+  font-family: var(--gdk-font-sans);
+  font-size: var(--gdk-font-size-base);
+  color: var(--gdk-text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ================================================================== */
+/*  CARD BASE                                                         */
+/* ================================================================== */
+.gdk-card {
+  position: relative;
+  background: var(--gdk-glass-bg);
+  border: 1px solid var(--gdk-glass-border);
+  border-radius: var(--gdk-border-radius-xl);
+  padding: var(--gdk-space-6);
+  backdrop-filter: blur(var(--gdk-glass-blur));
+  -webkit-backdrop-filter: blur(var(--gdk-glass-blur));
+  box-shadow: var(--gdk-glass-shadow);
+  transition: border-color var(--gdk-transition-base),
+              box-shadow var(--gdk-transition-base);
+  overflow: hidden;
+}
+
+.gdk-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  pointer-events: none;
+}
+
+.gdk-card:hover {
+  border-color: var(--gdk-border-secondary);
+  box-shadow: var(--gdk-glass-shadow), var(--gdk-shadow-glow);
+}
+
+/* ================================================================== */
+/*  LEVEL BADGE                                                       */
+/* ================================================================== */
+.gdk-level-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-size: var(--gdk-font-size-xs);
+  font-weight: var(--gdk-font-weight-bold);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.gdk-level-badge[data-level="A1"] {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--gdk-level-a1);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+.gdk-level-badge[data-level="A2"] {
+  background: rgba(59, 130, 246, 0.15);
+  color: var(--gdk-level-a2);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+.gdk-level-badge[data-level="B1"] {
+  background: rgba(234, 179, 8, 0.15);
+  color: var(--gdk-level-b1);
+  border: 1px solid rgba(234, 179, 8, 0.3);
+}
+.gdk-level-badge[data-level="B2"] {
+  background: rgba(249, 115, 22, 0.15);
+  color: var(--gdk-level-b2);
+  border: 1px solid rgba(249, 115, 22, 0.3);
+}
+.gdk-level-badge[data-level="C1"] {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--gdk-level-c1);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+.gdk-level-badge[data-level="C2"] {
+  background: rgba(168, 85, 247, 0.15);
+  color: var(--gdk-level-c2);
+  border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+/* ================================================================== */
+/*  COMPONENT HEADER                                                  */
+/* ================================================================== */
+.gdk-component-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--gdk-space-5);
+}
+
+.gdk-component-header__left {
+  display: flex;
+  align-items: center;
+  gap: var(--gdk-space-3);
+}
+
+.gdk-component-title {
+  font-size: var(--gdk-font-size-sm);
+  font-weight: var(--gdk-font-weight-bold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gdk-text-primary);
+}
+
+.gdk-component-title__icon {
+  font-size: var(--gdk-font-size-lg);
+}
+
+.gdk-component-header__right {
+  font-size: var(--gdk-font-size-sm);
+  color: var(--gdk-text-secondary);
+}
+
+/* ================================================================== */
+/*  BUTTONS                                                           */
+/* ================================================================== */
+.gdk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gdk-space-2);
+  padding: var(--gdk-space-2) var(--gdk-space-4);
+  border: 1px solid var(--gdk-border-primary);
+  border-radius: var(--gdk-border-radius-md);
+  background: var(--gdk-bg-elevated);
+  color: var(--gdk-text-primary);
+  font-family: var(--gdk-font-sans);
+  font-size: var(--gdk-font-size-sm);
+  font-weight: var(--gdk-font-weight-medium);
+  cursor: pointer;
+  transition: all var(--gdk-transition-fast);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.gdk-btn:hover {
+  background: var(--gdk-bg-card-hover);
+  border-color: var(--gdk-border-secondary);
+}
+
+.gdk-btn:active {
+  transform: scale(0.97);
+}
+
+.gdk-btn--icon {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+.gdk-btn--primary {
+  background: var(--gdk-accent-primary);
+  border-color: transparent;
+  color: white;
+}
+
+.gdk-btn--primary:hover {
+  background: var(--gdk-accent-secondary);
+}
+
+/* ================================================================== */
+/*  UTILITY ANIMATIONS                                                */
+/* ================================================================== */
+@keyframes gdk-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes gdk-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes gdk-slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gdk-animate-in {
+  animation: gdk-fade-in 0.3s ease-out;
+}
+
+.gdk-animate-pulse {
+  animation: gdk-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

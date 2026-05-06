@@ -1,0 +1,286 @@
+/* ================================================================== */
+/*  SPRECHEN COMPONENT                                                */
+/*  Reference: exact pixel-match with the provided mockup             */
+/* ================================================================== */
+
+.gdk-sprechen {
+  min-width: 480px;
+  max-width: 650px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Header Overrides                                                  */
+/* ------------------------------------------------------------------ */
+.gdk-sprechen .gdk-component-title__icon {
+  color: #8b5cf6; /* Purple microphone */
+  font-size: 1.1em;
+}
+
+.gdk-sprechen .gdk-level-badge[data-level="A2"] {
+  background: rgba(217, 119, 6, 0.2);
+  color: #fbbf24;
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  font-size: 11px;
+  padding: 1px 6px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Target Text                                                       */
+/* ------------------------------------------------------------------ */
+.gdk-sprechen__target {
+  font-size: 17px;
+  font-weight: 500;
+  color: #f3f4f6;
+  margin-bottom: 16px;
+  line-height: 1.4;
+  letter-spacing: 0.2px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Waveform Area                                                     */
+/* ------------------------------------------------------------------ */
+.gdk-sprechen__waveform-container {
+  width: 100%;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-bottom: 16px;
+  cursor: pointer;
+  position: relative;
+}
+
+.gdk-sprechen__viz-bar {
+  flex: 1;
+  max-width: 3px;
+  min-width: 2px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  transition: height 0.1s ease, background 0.2s ease;
+  transform-origin: center;
+}
+
+.gdk-sprechen--recording .gdk-sprechen__viz-bar {
+  background: #fff;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Record Button Area (Idle / Recording states)                      */
+/* ------------------------------------------------------------------ */
+.gdk-sprechen__action-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 120px;
+  animation: gdk-fade-in 0.3s ease-out;
+}
+
+.gdk-sprechen__record-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(139, 92, 246, 0.15);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: #a78bfa;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 2;
+}
+
+.gdk-sprechen__record-btn svg {
+  width: 28px;
+  height: 28px;
+}
+
+.gdk-sprechen__record-btn:hover {
+  background: rgba(139, 92, 246, 0.25);
+  transform: scale(1.05);
+}
+
+.gdk-sprechen__record-btn--recording {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #f87171;
+  animation: gdk-pulse-red 1.5s infinite;
+}
+
+.gdk-sprechen__record-btn--recording:hover {
+  background: rgba(239, 68, 68, 0.25);
+  transform: scale(1.05);
+}
+
+@keyframes gdk-pulse-red {
+  0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  70% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+.gdk-sprechen__status-text {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--gdk-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Result Panel (Phonemes + Feedback)                                */
+/* ------------------------------------------------------------------ */
+.gdk-sprechen__result-panel {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  animation: gdk-slide-up 0.4s ease-out;
+}
+
+/* --- Top Section: Phonemes --- */
+.gdk-sprechen__phonemes-section {
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.gdk-sprechen__phonemes-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+  flex: 1;
+}
+
+.gdk-sprechen__word-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.gdk-sprechen__word-boxes {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.gdk-sprechen__word-separator {
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 400;
+  font-size: 15px;
+  margin-top: 1px;
+}
+
+.gdk-sprechen__phoneme-separator {
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.gdk-sprechen__phoneme-char {
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: var(--gdk-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  min-width: 20px;
+  text-align: center;
+}
+
+.gdk-sprechen__phoneme-char--excellent,
+.gdk-sprechen__phoneme-char--good {
+  background: #2d5a3f; 
+}
+
+.gdk-sprechen__phoneme-char--fair {
+  background: #82642a; 
+}
+
+.gdk-sprechen__phoneme-char--poor {
+  background: #7a3434; 
+}
+
+.gdk-sprechen__phoneme-label {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.4);
+  text-transform: lowercase;
+  letter-spacing: 0.3px;
+  margin-top: 1px;
+}
+
+/* --- Legend --- */
+.gdk-sprechen__legend {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.6);
+  margin-left: 12px;
+  flex-shrink: 0;
+  text-align: right;
+  margin-top: 2px;
+}
+
+.gdk-sprechen__legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.gdk-sprechen__legend-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.gdk-sprechen__legend-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.gdk-sprechen__legend-dot--green { background: #2d5a3f; }
+.gdk-sprechen__legend-dot--red { background: #7a3434; }
+.gdk-sprechen__legend-dot--orange { background: #82642a; }
+
+/* --- Bottom Section: Feedback --- */
+.gdk-sprechen__feedback-section {
+  padding: 8px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12.5px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.gdk-sprechen__feedback-label {
+  color: #f3f4f6;
+  font-weight: 600;
+  margin-right: 4px;
+}
+
+.gdk-sprechen__feedback-value {
+  color: #10b981; 
+}
+
+.gdk-sprechen__feedback-dot {
+  color: rgba(255, 255, 255, 0.3);
+  margin: 0 6px;
+}
+
+.gdk-sprechen__feedback-text {
+  color: #10b981; 
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,0 +1,11 @@
+{
+  "extends": "@edwinfom/typescript-config/base.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "module": "ESNext",
+    "lib": ["dom", "es2022"]
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}

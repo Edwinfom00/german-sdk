@@ -1,0 +1,6 @@
+/* Master stylesheet — imports all component styles */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@import './tokens.css';
+@import './horen.css';
+@import './sprechen.css';

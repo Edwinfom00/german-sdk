@@ -1,0 +1,424 @@
+/* ================================================================== */
+/*  HÖREN COMPONENT                                                   */
+/*  Reference: top-left card of the design mockup                     */
+/* ================================================================== */
+
+.gdk-horen {
+  min-width: 360px;
+  max-width: 520px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Header row: [B1] 🎧 HÖREN          Österreichisch (AT-Vienna)     */
+/* ------------------------------------------------------------------ */
+.gdk-horen .gdk-component-header {
+  margin-bottom: var(--gdk-space-4);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Body section: text + dialect button side by side                   */
+/* ------------------------------------------------------------------ */
+.gdk-horen__body {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--gdk-space-4);
+  margin-bottom: var(--gdk-space-5);
+}
+
+.gdk-horen__text {
+  font-size: var(--gdk-font-size-lg);
+  font-weight: var(--gdk-font-weight-medium);
+  color: var(--gdk-text-primary);
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* Dialect listen button — pill style on the right */
+.gdk-horen__dialect-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gdk-space-2);
+  padding: 8px 14px;
+  background: var(--gdk-bg-elevated);
+  border: 1px solid var(--gdk-border-primary);
+  border-radius: var(--gdk-border-radius-lg);
+  color: var(--gdk-text-secondary);
+  font-family: var(--gdk-font-sans);
+  font-size: var(--gdk-font-size-xs);
+  line-height: 1.4;
+  cursor: pointer;
+  transition: all var(--gdk-transition-fast);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.gdk-horen__dialect-btn:hover {
+  background: var(--gdk-bg-card-hover);
+  color: var(--gdk-text-primary);
+  border-color: var(--gdk-border-secondary);
+}
+
+.gdk-horen__dialect-btn svg {
+  width: 18px;
+  height: 18px;
+  opacity: 0.6;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Waveform visualizer                                               */
+/* ------------------------------------------------------------------ */
+.gdk-horen__waveform-container {
+  position: relative;
+  width: 100%;
+  height: 56px;
+  margin-bottom: var(--gdk-space-2);
+  cursor: pointer;
+  border-radius: var(--gdk-border-radius-sm);
+  overflow: hidden;
+}
+
+.gdk-horen__waveform-container:hover .gdk-horen__waveform-bar {
+  opacity: 0.9;
+}
+
+.gdk-horen__waveform {
+  display: flex;
+  align-items: center;
+  gap: 1.5px;
+  height: 100%;
+}
+
+.gdk-horen__waveform-bar {
+  flex: 1;
+  min-width: 2px;
+  max-width: 3.5px;
+  border-radius: 1.5px;
+  background: var(--gdk-wave-inactive);
+  transition: background 80ms ease;
+  transform-origin: center;
+}
+
+.gdk-horen__waveform-bar--active {
+  background: var(--gdk-wave-active);
+}
+
+.gdk-horen__waveform-bar--progress {
+  background: var(--gdk-wave-progress);
+  box-shadow: 0 0 6px rgba(99, 102, 241, 0.4);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Controls row: ▶ ■  ——  Speed [0.8x] [1.0x] [1.2x]               */
+/* ------------------------------------------------------------------ */
+.gdk-horen__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--gdk-space-3);
+}
+
+/* Play button */
+.gdk-horen__play-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--gdk-accent-primary);
+  border: none;
+  color: white;
+  cursor: pointer;
+  transition: all var(--gdk-transition-fast);
+  flex-shrink: 0;
+}
+
+.gdk-horen__play-btn:hover {
+  background: var(--gdk-accent-secondary);
+  transform: scale(1.06);
+  box-shadow: 0 0 16px rgba(99, 102, 241, 0.35);
+}
+
+.gdk-horen__play-btn:active {
+  transform: scale(0.94);
+}
+
+.gdk-horen__play-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Stop button */
+.gdk-horen__stop-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--gdk-bg-elevated);
+  border: 1px solid var(--gdk-border-primary);
+  color: var(--gdk-text-muted);
+  cursor: pointer;
+  transition: all var(--gdk-transition-fast);
+  flex-shrink: 0;
+}
+
+.gdk-horen__stop-btn:hover {
+  background: var(--gdk-bg-card-hover);
+  color: var(--gdk-text-secondary);
+  border-color: var(--gdk-border-secondary);
+}
+
+.gdk-horen__stop-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Speed section — right-aligned */
+.gdk-horen__speed-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.gdk-horen__speed-label {
+  font-size: 10px;
+  font-weight: var(--gdk-font-weight-medium);
+  color: var(--gdk-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.gdk-horen__speed-options {
+  display: flex;
+  align-items: center;
+  gap: var(--gdk-space-2);
+}
+
+.gdk-horen__speed-btn {
+  padding: 3px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--gdk-border-radius-sm);
+  background: transparent;
+  color: var(--gdk-text-muted);
+  font-family: var(--gdk-font-sans);
+  font-size: var(--gdk-font-size-sm);
+  font-weight: var(--gdk-font-weight-medium);
+  cursor: pointer;
+  transition: all var(--gdk-transition-fast);
+  line-height: 1.6;
+}
+
+.gdk-horen__speed-btn:hover {
+  color: var(--gdk-text-secondary);
+}
+
+.gdk-horen__speed-btn--active {
+  background: var(--gdk-bg-elevated);
+  color: var(--gdk-text-primary);
+  font-weight: var(--gdk-font-weight-bold);
+  border-color: var(--gdk-border-secondary);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Prosody control row                                               */
+/* ------------------------------------------------------------------ */
+.gdk-horen__prosody {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--gdk-space-3);
+  padding-top: var(--gdk-space-3);
+  border-top: 1px solid var(--gdk-border-primary);
+}
+
+.gdk-horen__prosody-label {
+  font-size: var(--gdk-font-size-xs);
+  color: var(--gdk-text-muted);
+  display: flex;
+  align-items: center;
+  gap: var(--gdk-space-2);
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--gdk-transition-fast);
+}
+
+.gdk-horen__prosody-label:hover {
+  color: var(--gdk-text-secondary);
+}
+
+/* Custom toggle switch */
+.gdk-horen__prosody-toggle {
+  position: relative;
+  width: 34px;
+  height: 18px;
+  background: var(--gdk-bg-elevated);
+  border: 1px solid var(--gdk-border-primary);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all var(--gdk-transition-fast);
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+}
+
+.gdk-horen__prosody-toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gdk-text-muted);
+  transition: all var(--gdk-transition-fast);
+}
+
+.gdk-horen__prosody-toggle:checked {
+  background: var(--gdk-accent-primary);
+  border-color: var(--gdk-accent-primary);
+}
+
+.gdk-horen__prosody-toggle:checked::after {
+  transform: translateX(16px);
+  background: white;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Accent selector dropdown                                          */
+/* ------------------------------------------------------------------ */
+.gdk-horen__accent-selector {
+  position: relative;
+}
+
+.gdk-horen__accent-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--gdk-text-secondary);
+  font-family: var(--gdk-font-sans);
+  font-size: var(--gdk-font-size-sm);
+  cursor: pointer;
+  transition: color var(--gdk-transition-fast);
+}
+
+.gdk-horen__accent-btn:hover {
+  color: var(--gdk-text-primary);
+}
+
+.gdk-horen__accent-btn svg {
+  width: 12px;
+  height: 12px;
+  transition: transform var(--gdk-transition-fast);
+}
+
+.gdk-horen__accent-btn[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.gdk-horen__accent-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 240px;
+  background: var(--gdk-bg-secondary);
+  border: 1px solid var(--gdk-border-secondary);
+  border-radius: var(--gdk-border-radius-md);
+  box-shadow: var(--gdk-shadow-lg);
+  padding: var(--gdk-space-1);
+  z-index: 100;
+  animation: gdk-slide-up 0.15s ease-out;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.gdk-horen__accent-dropdown::-webkit-scrollbar {
+  width: 4px;
+}
+.gdk-horen__accent-dropdown::-webkit-scrollbar-thumb {
+  background: var(--gdk-border-secondary);
+  border-radius: 2px;
+}
+
+.gdk-horen__accent-option {
+  display: flex;
+  align-items: center;
+  gap: var(--gdk-space-3);
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--gdk-text-secondary);
+  font-family: var(--gdk-font-sans);
+  font-size: var(--gdk-font-size-sm);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: all var(--gdk-transition-fast);
+}
+
+.gdk-horen__accent-option:hover {
+  background: var(--gdk-bg-elevated);
+  color: var(--gdk-text-primary);
+}
+
+.gdk-horen__accent-option--active {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--gdk-accent-primary);
+}
+
+.gdk-horen__accent-flag {
+  font-size: 16px;
+  line-height: 1;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Loading & playing states                                          */
+/* ------------------------------------------------------------------ */
+.gdk-horen--loading .gdk-horen__waveform-bar {
+  animation: gdk-pulse 1.5s ease-in-out infinite;
+}
+
+.gdk-horen--playing .gdk-horen__play-btn {
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Dialog Mode                                                       */
+/* ------------------------------------------------------------------ */
+.gdk-horen__dialogs {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gdk-space-2);
+}
+
+.gdk-horen__dialog-turn {
+  font-size: var(--gdk-font-size-md);
+  color: var(--gdk-text-secondary);
+  transition: all var(--gdk-transition-fast);
+  padding: 4px 0;
+  border-left: 2px solid transparent;
+  padding-left: 8px;
+}
+
+.gdk-horen__dialog-turn--active {
+  color: var(--gdk-text-primary);
+  font-weight: var(--gdk-font-weight-medium);
+  border-left-color: var(--gdk-accent-primary);
+  background: linear-gradient(90deg, rgba(99,102,241,0.08) 0%, transparent 100%);
+}
+
+.gdk-horen__speaker {
+  color: var(--gdk-accent-primary);
+  font-weight: var(--gdk-font-weight-bold);
+  font-size: var(--gdk-font-size-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-right: 6px;
+}
