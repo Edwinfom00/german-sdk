@@ -1,11 +1,16 @@
 "use client";
 
 import React, { createContext, useContext, useMemo } from "react";
-import type { GermanSDKConfig, TTSAdapter, STTAdapter, LLMAdapter } from "@edwinfom/german-core";
+import type { GermanSDKConfig, SDKProviderConfig } from "@edwinfom/german-core";
 import { GermanAIEngine } from "@edwinfom/german-core";
 
+/* ------------------------------------------------------------------ */
+/*  Context                                                           */
+/* ------------------------------------------------------------------ */
+
 /**
- * Internal context value for the German SDK
+ * Internal context value for the German SDK.
+ * Exposes the resolved AI engine and the SDK config.
  */
 interface GermanContextValue {
   config: GermanSDKConfig;
@@ -15,53 +20,72 @@ interface GermanContextValue {
 const GermanContext = createContext<GermanContextValue | null>(null);
 
 /**
- * Hook to access German SDK context
- * @throws Error if used outside of GermanProvider
+ * Hook to access German SDK context.
+ * @throws Error if used outside of <GermanProvider>
  */
 export function useGermanSDK(): GermanContextValue {
   const ctx = useContext(GermanContext);
   if (!ctx) {
     throw new Error(
       "useGermanSDK must be used within a <GermanProvider>. " +
-      "Wrap your component tree with <GermanProvider> to use German SDK components."
+        "Wrap your component tree with <GermanProvider> to use German SDK components."
     );
   }
   return ctx;
 }
 
-/**
- * Props for the GermanProvider component
- */
+/* ------------------------------------------------------------------ */
+/*  Props                                                             */
+/* ------------------------------------------------------------------ */
+
 export interface GermanProviderProps {
   children: React.ReactNode;
-  /** SDK configuration including API keys, defaults, and theme */
+  /**
+   * UI/UX configuration: default level, accent, theme, locale.
+   */
   config?: GermanSDKConfig;
-  /** Custom TTS adapter instance */
-  ttsAdapter?: TTSAdapter;
-  /** Custom STT adapter instance */
-  sttAdapter?: STTAdapter;
-  /** Custom LLM adapter instance */
-  llmAdapter?: LLMAdapter;
+  /**
+   * AI provider configuration.
+   * Omit entirely for full mock mode (no API keys required).
+   *
+   * @example — ElevenLabs TTS + OpenAI correction
+   * ```ts
+   * providers={{
+   *   tts: { provider: "elevenlabs", apiKey: process.env.ELEVENLABS_API_KEY, model: "eleven_multilingual_v2", enabled: true },
+   *   llm: { provider: "openai", apiKey: process.env.OPENAI_API_KEY, model: "gpt-4o", enabled: true },
+   * }}
+   * ```
+   *
+   * @example — Full mock mode (playground / docs)
+   * ```ts
+   * // No providers prop needed — smart mocks are the default
+   * <GermanProvider config={{ defaultLevel: "B1" }}>
+   * ```
+   */
+  providers?: SDKProviderConfig;
 }
 
+/* ------------------------------------------------------------------ */
+/*  Provider                                                          */
+/* ------------------------------------------------------------------ */
+
 /**
- * GermanProvider — Root provider for all German SDK components
+ * GermanProvider — Root provider for all German SDK components.
  *
  * Wraps your application or component tree to provide:
- * - API key management
- * - AI adapter injection
+ * - AI adapter injection (TTS, STT, correction)
  * - Theme and locale configuration
  * - Default CECRL level and accent settings
  *
  * @example
  * ```tsx
- * import { GermanProvider } from '@edwinfom/german-ui';
+ * import { GermanProvider, Horen } from '@edwinfom/german-ui';
  * import '@edwinfom/german-ui/styles.css';
  *
  * function App() {
  *   return (
  *     <GermanProvider config={{ defaultLevel: 'B1', theme: 'dark' }}>
- *       <Horen text="Guten Tag!" level="A1" />
+ *       <Horen text="Guten Tag!" level="B1" />
  *     </GermanProvider>
  *   );
  * }
@@ -70,9 +94,7 @@ export interface GermanProviderProps {
 export function GermanProvider({
   children,
   config = {},
-  ttsAdapter,
-  sttAdapter,
-  llmAdapter,
+  providers,
 }: GermanProviderProps) {
   const resolvedConfig: GermanSDKConfig = useMemo(
     () => ({
@@ -86,25 +108,26 @@ export function GermanProvider({
     [config]
   );
 
-  const aiEngine = useMemo(() => {
-    return new GermanAIEngine({
-      ttsProvider: ttsAdapter,
-      sttProvider: sttAdapter,
-      llmProvider: llmAdapter,
-    });
-  }, [ttsAdapter, sttAdapter, llmAdapter]);
+  // GermanAIEngine.create() resolves providers to concrete adapters.
+  // If `providers` is undefined, all adapters fall back to smart mocks.
+  const aiEngine = useMemo(
+    () => GermanAIEngine.create(providers),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [] // providers is intentionally stable — recreating the engine on every render would be wasteful
+  );
 
   const contextValue = useMemo<GermanContextValue>(
-    () => ({
-      config: resolvedConfig,
-      ai: aiEngine,
-    }),
+    () => ({ config: resolvedConfig, ai: aiEngine }),
     [resolvedConfig, aiEngine]
   );
 
-  const theme = resolvedConfig.theme === "system"
-    ? (typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
-    : resolvedConfig.theme;
+  const theme =
+    resolvedConfig.theme === "system"
+      ? typeof window !== "undefined" &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light"
+      : resolvedConfig.theme;
 
   return (
     <GermanContext.Provider value={contextValue}>

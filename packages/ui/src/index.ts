@@ -30,6 +30,7 @@ export type { GermanProviderProps } from "./provider/GermanProvider";
 // Components
 export { Horen } from "./horen";
 export { Sprechen } from "./sprechen/Sprechen";
+export { Schreiben } from "./schreiben/Schreiben";
 
 // Re-export core types for convenience
 export type {
@@ -37,6 +38,7 @@ export type {
   AccentRegion,
   HorenProps,
   SprechenProps,
+  SchreibenProps,
   PlaybackSpeed,
   GermanSDKConfig,
 } from "@edwinfom/german-core";

@@ -37,18 +37,22 @@ export interface HorenProps {
   accent?: AccentRegion;
   /** Pre-recorded audio URL (bypasses TTS) */
   audioSrc?: string;
-  /** Available speed options */
+  /** Available speed options — defaults to ProsodicEngine profile for the level */
   speeds?: PlaybackSpeed[];
-  /** Default playback speed */
+  /** Default playback speed — defaults to ProsodicEngine profile for the level */
   defaultSpeed?: PlaybackSpeed;
-  /** Enable prosody control toggle */
+  /** Enable prosody control toggle (only rendered for B1+ levels) */
   showProsodyControl?: boolean;
   /** Enable accent selector dropdown */
   showAccentSelector?: boolean;
   /** Hide speed controls to enforce a fixed speed */
   hideSpeedControl?: boolean;
+  /** Highlight the current word during playback (uses wordTimings from TTS result) */
+  wordHighlight?: boolean;
   /** Automatically start playback on mount */
   autoPlay?: boolean;
+  /** UI locale for labels ("Speed", "Prosody Control", etc.) */
+  locale?: "de" | "en" | "fr";
   /** Custom CSS class name for Tailwind or overriding styles */
   className?: string;
   /** Custom inline styles (useful for overriding CSS variables) */
@@ -61,6 +65,10 @@ export interface HorenProps {
   onComplete?: () => void;
   /** Callback when speed changes */
   onSpeedChange?: (speed: PlaybackSpeed) => void;
+  /** Callback when TTS synthesis or audio playback fails */
+  onError?: (error: Error) => void;
+  /** Callback when loading state changes (useful for showing external spinners) */
+  onLoadingChange?: (isLoading: boolean) => void;
 }
 
 /** Internal state for the Hören component */
@@ -87,20 +95,34 @@ export interface SprechenProps {
   level: CECRLLevel;
   /** Expected accent (for scoring context) */
   accent?: AccentRegion;
-  /** Show phoneme-level breakdown */
+  /** Show phoneme-level breakdown (also gated by FeedbackAdapter for A1/A2) */
   showPhonemes?: boolean;
   /** Show pronunciation score */
   showScore?: boolean;
-  /** Minimum acceptable score (0-100) */
+  /**
+   * Minimum acceptable score (0-100).
+   * When set, the result panel shows a pass/fail indicator
+   * and the onPass / onFail callbacks are triggered.
+   */
   passingScore?: number;
+  /** Maximum recording duration in milliseconds. Defaults to 30000 (30s). */
+  maxRecordingDuration?: number;
   /** Custom CSS class name */
   className?: string;
-  /** Callback with pronunciation result */
+  /** Callback with the full pronunciation result */
   onResult?: (result: import("./ai").PronunciationResult) => void;
+  /** Callback when the score meets or exceeds passingScore */
+  onPass?: (result: import("./ai").PronunciationResult) => void;
+  /** Callback when the score is below passingScore */
+  onFail?: (result: import("./ai").PronunciationResult) => void;
   /** Callback when recording starts */
   onRecordingStart?: () => void;
   /** Callback when recording stops */
   onRecordingStop?: () => void;
+  /** Callback when STT or assessment fails */
+  onError?: (error: Error) => void;
+  /** Callback when the user retries after seeing a result */
+  onRetry?: () => void;
 }
 
 /* ------------------------------------------------------------------ */
@@ -157,6 +179,8 @@ export interface SchreibenProps {
   onTextChange?: (text: string) => void;
   /** Callback when corrections are generated */
   onCorrections?: (corrections: CorrectionSuggestion[]) => void;
+  /** Callback when correction or scoring fails */
+  onError?: (error: Error) => void;
 }
 
 /* ------------------------------------------------------------------ */

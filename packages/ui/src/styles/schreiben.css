@@ -1,0 +1,380 @@
+/* ================================================================== */
+/*  SCHREIBEN COMPONENT                                               */
+/* ================================================================== */
+
+.gdk-schreiben {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Header                                                            */
+/* ------------------------------------------------------------------ */
+
+.gdk-schreiben__title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gdk-text-primary);
+  letter-spacing: -0.3px;
+  line-height: 1;
+}
+
+/* Compact badge inside Schreiben header */
+.gdk-schreiben .gdk-level-badge {
+  font-size: 11px;
+  padding: 2px 7px;
+}
+
+.gdk-schreiben__header-action {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--gdk-text-secondary);
+}
+
+.gdk-schreiben__header-action svg {
+  color: #8b5cf6;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Body layout                                                       */
+/* ------------------------------------------------------------------ */
+
+.gdk-schreiben__body {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.gdk-schreiben__col-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Editor — mirror + textarea stack                                  */
+/*                                                                    */
+/*  CRITICAL: mirror and textarea share identical typography.        */
+/*  Any mismatch causes highlights to misalign.                      */
+/* ------------------------------------------------------------------ */
+
+/* Shared typography constants — applied to BOTH mirror and textarea */
+:root {
+  --gdk-editor-font-size: 15px;
+  --gdk-editor-line-height: 1.65;
+  --gdk-editor-padding-v: 12px;
+  --gdk-editor-padding-h: 14px;
+  --gdk-editor-border-radius: 10px;
+  --gdk-editor-border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gdk-schreiben__editor-wrap {
+  position: relative;
+  width: 100%;
+}
+
+/* Mirror layer — sits behind textarea, carries colored marks */
+.gdk-schreiben__mirror {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  /* height is driven by textarea — mirror just needs to cover it */
+  min-height: 100%;
+  padding: var(--gdk-editor-padding-v) var(--gdk-editor-padding-h);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: var(--gdk-editor-font-size);
+  line-height: var(--gdk-editor-line-height);
+  font-weight: 400;
+  /* Text is invisible — only marks show */
+  color: transparent;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  pointer-events: none;
+  border: var(--gdk-editor-border);
+  border-color: transparent;
+  border-radius: var(--gdk-editor-border-radius);
+  box-sizing: border-box;
+  /* Prevent scrollbar from shifting layout */
+  overflow: hidden;
+}
+
+/* Textarea — transparent bg so mirror shows through */
+.gdk-schreiben__textarea {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  padding: var(--gdk-editor-padding-v) var(--gdk-editor-padding-h);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: var(--gdk-editor-font-size);
+  line-height: var(--gdk-editor-line-height);
+  font-weight: 400;
+  color: var(--gdk-text-primary);
+  /* Transparent so mirror marks show through */
+  background: rgba(255, 255, 255, 0.04);
+  border: var(--gdk-editor-border);
+  border-radius: var(--gdk-editor-border-radius);
+  resize: vertical;
+  outline: none;
+  caret-color: var(--gdk-text-primary);
+  transition: border-color var(--gdk-transition-fast);
+  box-sizing: border-box;
+  /* Prevent textarea from hiding mirror */
+  overflow: auto;
+}
+
+.gdk-schreiben__textarea:focus {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.gdk-schreiben__textarea::placeholder {
+  color: var(--gdk-text-muted);
+}
+
+/* Inline highlight marks */
+.gdk-schreiben__mark {
+  border-radius: 3px;
+  /* text must be transparent to not double-render */
+  color: transparent;
+}
+
+.gdk-schreiben__mark--grammatik {
+  background: rgba(239, 68, 68, 0.35);
+  box-shadow: 0 2px 0 0 #ef4444;
+}
+
+.gdk-schreiben__mark--lexik {
+  background: rgba(249, 115, 22, 0.3);
+  box-shadow: 0 2px 0 0 #f97316;
+}
+
+.gdk-schreiben__mark--koharenz {
+  background: rgba(34, 197, 94, 0.2);
+  box-shadow: 0 2px 0 0 #22c55e;
+}
+
+.gdk-schreiben__mark--orthographie {
+  background: rgba(59, 130, 246, 0.25);
+  box-shadow: 0 2px 0 0 #3b82f6;
+}
+
+/* Analyzing pulse on border */
+.gdk-schreiben--analyzing .gdk-schreiben__textarea {
+  border-color: rgba(99, 102, 241, 0.4);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Corrections panel                                                 */
+/* ------------------------------------------------------------------ */
+
+.gdk-schreiben__panel {
+  background: rgba(12, 12, 20, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+  animation: gdk-slide-up 0.22s ease-out;
+}
+
+.gdk-schreiben__panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 14px 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.gdk-schreiben__panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gdk-text-primary);
+}
+
+.gdk-schreiben__panel-std {
+  font-size: 11.5px;
+  color: var(--gdk-text-muted);
+}
+
+.gdk-schreiben__panel-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Correction row                                                    */
+/* ------------------------------------------------------------------ */
+
+.gdk-schreiben__row {
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  transition: background var(--gdk-transition-fast);
+  cursor: default;
+}
+
+.gdk-schreiben__row:last-child {
+  border-bottom: none;
+}
+
+.gdk-schreiben__row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Main line: dot · Category · chip · → · chip · note · acc% */
+.gdk-schreiben__row-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  font-size: 12.5px;
+  min-height: 22px;
+}
+
+.gdk-schreiben__row-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.gdk-schreiben__row-cat {
+  font-weight: 700;
+  color: var(--gdk-text-primary);
+  font-size: 12.5px;
+  white-space: nowrap;
+  min-width: 68px;
+}
+
+/* Chips */
+.gdk-schreiben__chip {
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.gdk-schreiben__chip--original {
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+.gdk-schreiben__chip--suggestion {
+  background: rgba(34, 197, 94, 0.18);
+  color: #86efac;
+}
+
+.gdk-schreiben__row-arrow {
+  color: var(--gdk-text-muted);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.gdk-schreiben__row-note {
+  color: var(--gdk-text-muted);
+  font-size: 11.5px;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gdk-schreiben__row-acc {
+  color: #22c55e;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Sub-line (Lexik / Kohärenz) */
+.gdk-schreiben__row-sub {
+  display: flex;
+  gap: 16px;
+  margin-top: 3px;
+  padding-left: 13px;
+  font-size: 11px;
+  color: var(--gdk-text-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Panel footer — avatar + AI feedback                              */
+/* ------------------------------------------------------------------ */
+
+.gdk-schreiben__panel-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.015);
+}
+
+.gdk-schreiben__avatar {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.gdk-schreiben__panel-feedback {
+  font-size: 12px;
+  color: var(--gdk-text-secondary);
+  line-height: 1.55;
+  padding-top: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Score panel (right column)                                        */
+/* ------------------------------------------------------------------ */
+
+.gdk-schreiben__scores {
+  width: 148px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 2px;
+}
+
+.gdk-schreiben__score-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gdk-schreiben__score-heading {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  color: var(--gdk-text-primary);
+}
+
+.gdk-schreiben__score-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gdk-schreiben__score-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--gdk-text-secondary);
+}
+
+.gdk-schreiben__score-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}

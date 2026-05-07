@@ -18,10 +18,8 @@
   font-size: 1.1em;
 }
 
-.gdk-sprechen .gdk-level-badge[data-level="A2"] {
-  background: rgba(217, 119, 6, 0.2);
-  color: #fbbf24;
-  border: 1px solid rgba(217, 119, 6, 0.3);
+/* Level badge inside Sprechen — compact size for all levels */
+.gdk-sprechen .gdk-level-badge {
   font-size: 11px;
   padding: 1px 6px;
 }
@@ -283,4 +281,66 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Pass/Fail inline badge (inside feedback section)                 */
+/* ------------------------------------------------------------------ */
+.gdk-sprechen__pass-badge {
+  font-size: 11px;
+  font-weight: 700;
+  margin-right: 6px;
+  flex-shrink: 0;
+}
+
+.gdk-sprechen__pass-badge--pass { color: #10b981; }
+.gdk-sprechen__pass-badge--fail { color: #ef4444; }
+
+/* ------------------------------------------------------------------ */
+/*  Retry Button                                                      */
+/* ------------------------------------------------------------------ */
+.gdk-sprechen__retry-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 9px 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: none;
+  border-left: none;
+  border-right: none;
+  border-radius: 0 0 12px 12px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--gdk-text-secondary);
+  font-family: var(--gdk-font-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--gdk-transition-fast), color var(--gdk-transition-fast);
+}
+
+.gdk-sprechen__retry-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--gdk-text-primary);
+}
+
+.gdk-sprechen__retry-btn svg {
+  width: 13px;
+  height: 13px;
+  opacity: 0.7;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Word highlight (Hören wordHighlight prop)                        */
+/* ------------------------------------------------------------------ */
+.gdk-horen__word {
+  transition: color var(--gdk-transition-fast), background var(--gdk-transition-fast);
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+.gdk-horen__word--active {
+  color: var(--gdk-accent-primary);
+  background: rgba(99, 102, 241, 0.12);
 }

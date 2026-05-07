@@ -1,10 +1,11 @@
 import type { STTAdapter, STTRecognizeOptions, STTResult } from "../types/ai";
+import { RecognitionError } from "./interfaces/SpeechToTextAdapter";
 
 export class NativeSTTAdapter implements STTAdapter {
   readonly provider = "native";
   private recognition: any = null;
   private onResultCb?: (result: STTResult) => void;
-  private onErrorCb?: (error: Error) => void;
+  private onErrorCb?: (error: RecognitionError) => void;
 
   constructor() {
     if (typeof window !== "undefined") {
@@ -38,7 +39,7 @@ export class NativeSTTAdapter implements STTAdapter {
 
         this.recognition.onerror = (event: any) => {
           if (this.onErrorCb) {
-            this.onErrorCb(new Error(event.error));
+            this.onErrorCb(new RecognitionError(event.error, "UNKNOWN", "native"));
           }
         };
       }
@@ -66,7 +67,7 @@ export class NativeSTTAdapter implements STTAdapter {
     this.onResultCb = callback;
   }
 
-  onError(callback: (error: Error) => void): void {
+  onError(callback: (error: RecognitionError) => void): void {
     this.onErrorCb = callback;
   }
 }
